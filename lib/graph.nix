@@ -2,7 +2,7 @@
   # DOT / Mermaid の node id は、名前が identifier-safe な場合
   # (英数字・ハイフン・アンダースコアのみ) は元の名前をそのまま使い、
   # それ以外は "m<n>" にマップして label で元の名前を表示する。
-  isSimple = n: builtins.match "[A-Za-z0-9_.-]+" n != null;
+  isSimple = n: builtins.match "[A-Za-z_][A-Za-z0-9_]*" n != null;
 
   mkNodeIds = names: let
     uniqueSorted = lib.unique (builtins.sort (a: b: a < b) names);
@@ -71,6 +71,11 @@ in rec {
   (module 名 / configName は attrset key であり任意の文字列を取れる)
   */
   escape = s: builtins.replaceStrings ["\\" "\""] ["\\\\" "\\\""] s;
+
+  # Mermaid uses HTML-style numeric entities in quoted labels.
+  escapeMermaid = s: builtins.replaceStrings
+    ["#" "\"" "|" "\n" "\r"]
+    ["#35;" "#quot;" "#124;" "<br/>" ""] s;
 
   /*
   toDot: Graphviz DOT 形式の文字列を返す。
@@ -153,12 +158,12 @@ in rec {
             name = n;
             disabled = false;
           };
-      in "  ${nodeId n}[\"${escape (renderNodeLabel node)}\"]")
+      in "  ${nodeId n}[\"${escapeMermaid (renderNodeLabel node)}\"]")
       nodeNames;
 
     edgeLines =
       map
-      (e: "  ${nodeId e.from} -->|${escape e.via}| ${nodeId e.to}")
+      (e: "  ${nodeId e.from} -->|\"${escapeMermaid e.via}\"| ${nodeId e.to}")
       edges;
   in
     lib.concatStringsSep "\n"
@@ -206,3 +211,4 @@ in rec {
   in
     lib.concatStringsSep "\n" (header ++ mermaidBlock ++ edgeList ++ [""]);
 }
+

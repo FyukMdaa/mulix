@@ -674,4 +674,28 @@ expect_failure "plain data in a resolved value is still validated deeply" "$PRE"
   }).configGraph.foo true
 ' "boom-resolved"
 
+
+expect_success "force supplies a value without senders or a default" '
+  let lib = (import <nixpkgs> {}).lib;
+      g = import ./lib/config-graph.nix { inherit lib; };
+      registry.foo = { type = lib.types.attrs; merge = "single"; };
+  in (g.resolveAll { inherit registry; force.foo = { x = 1; }; }).foo == { x = 1; }
+'
+
+expect_success "force continues to merge with a default" '
+  let lib = (import <nixpkgs> {}).lib;
+      g = import ./lib/config-graph.nix { inherit lib; };
+      registry.foo = { type = lib.types.attrs; merge = "single"; default = { x = 1; y = 2; }; };
+  in (g.resolveAll { inherit registry; force.foo.x = 3; }).foo == { x = 3; y = 2; }
+'
+
+expect_success "Mermaid escapes edge delimiters and unsafe node IDs" '
+  let lib = (import <nixpkgs> {}).lib;
+      g = import ./lib/graph.nix { inherit lib; };
+      out = g.toMermaid { edges = [{ from = "foo.bar"; to = "m0"; via = "a|b"; }]; };
+  in lib.hasInfix "m1[\"foo.bar\"]" out
+     && lib.hasInfix "-->|\"a#124;b\"| m0" out
+'
+
 finish "API CONTRACT TESTS"
+
