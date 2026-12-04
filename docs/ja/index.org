@@ -2,6 +2,8 @@
 
 * Documentation
 
+- [[file:../guide/README.md][日本語ユーザーガイド]] :: 導入からトラブルシューティングまで
+
 - [[file:getting-started.org][Getting Started]] :: 最初のconfigurationを作る
 - [[file:concepts.org][Concepts]] :: module / host / configName / sendのモデル
 - [[file:reference.org][Reference]] :: 公開APIとregistry、shorthand
