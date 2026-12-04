@@ -42,4 +42,4 @@ mulib.module {
 
 `always.os`、`always.home`、`always.darwin` はモジュールの有効・無効にかかわらず渡されます。通常の `os` 等は `mkIf` で config として包まれるため、`imports` や Nix module の `options` を定義する必要がある場合は `always.<target>` を使います。自分で `opt.enable` を使い設定値を条件分岐することもできます。
 
-`mulib.bool`、`mulib.str` などの型と default の詳細は [option shorthand](../ja/reference.org) を参照してください。モジュール間の値は [データの受け渡し](data-flow.md) で扱います。
+`mulib.bool`、`mulib.str` などの型と default の詳細は [option shorthand](reference.md) を参照してください。モジュール間の値は [データの受け渡し](data-flow.md) で扱います。

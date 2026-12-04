@@ -50,4 +50,4 @@ mulib.module {
 
 attrset の default は contribution のベースになり、contribution が同じ path を上書きします。値がなく default もない configName は、参照された時点でエラーになります。
 
-`send.force` は優先度の高い contribution です。ホストからモジュール設定を上書きする例は [ホスト](hosts.md) を参照してください。循環依存や derived contribution の詳細は [リファレンス](../ja/reference.org) にあります。
+`send.force` は優先度の高い contribution です。ホストからモジュール設定を上書きする例は [ホスト](hosts.md) を参照してください。循環依存や derived contribution の詳細は [リファレンス](reference.md) にあります。

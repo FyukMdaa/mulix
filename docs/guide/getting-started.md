@@ -35,3 +35,9 @@ nix eval .#nixosConfigurations.your_hostname.config.networking.hostName
 `your_hostname` は指定した `name` に置き換えます。評価できたら、環境を確認したうえで通常の NixOS の手順でビルド・適用します。
 
 次は [モジュール](modules.md) と [ホスト](hosts.md) を参照してください。
+
+## Home Manager と overlay
+
+テンプレートでは `homeManager.embed = true;` により、指定したユーザーの Home Manager 設定が NixOS に組み込まれます。Home Manager input がある場合、standalone の `homeConfigurations` も生成されます。
+
+`overlays/` では `mulib.overlay { name = "example"; overlay = final: prev: { ... }; }` を使えます。収集した overlay は OS configuration の `nixpkgs.overlays` に追加されます。詳細は [API リファレンス](reference.md) を参照してください。

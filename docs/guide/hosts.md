@@ -37,4 +37,4 @@ mulib.host {
 
 `os`、`home`、`darwin` には各 module system 向けの設定を記述します。ホストからの共有データは `send` を使い、任意の `shared` フィールドは使いません。
 
-詳細は [host リファレンス](../ja/reference.org) を参照してください。
+詳細は [host リファレンス](reference.md) を参照してください。

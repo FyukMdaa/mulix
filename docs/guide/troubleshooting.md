@@ -18,7 +18,7 @@
 
 ## dependency cycle detected
 
-表示されたモジュール間の矢印をたどり、同じ configName を読みながら互いに送る依存を解消します。自己参照する関数 send や derived contribution の制約は [リファレンス](../ja/reference.org) を参照してください。
+表示されたモジュール間の矢印をたどり、同じ configName を読みながら互いに送る依存を解消します。自己参照する関数 send や derived contribution の制約は [リファレンス](reference.md) を参照してください。
 
 ## option `imports` does not exist
 
