@@ -116,12 +116,7 @@ nix flake init -t github:fyukmdaa/mulix#minimal
 
 * ドキュメント
 
-- [[file:docs/ja/index.org][Documentation index]]
-- [[file:docs/ja/getting-started.org][Getting Started]] :: 最初のhost / module / flakeを作る
-- [[file:docs/ja/concepts.org][Concepts]] :: module、host、condition、configName、sendの考え方
-- [[file:docs/ja/reference.org][Reference]] :: 公開APIと各フィールドのリファレンス
-- [[file:docs/ja/denix.org][denixから見たmulix]] :: 影響元であるdenixとの設計上の違い
-- [[file:docs/ja/about_mulix.org][mulixについて]] :: プロジェクトの思想の概要
+- [[file:docs/guide/README.md][日本語ドキュメント]] :: 導入、使い方、API リファレンス
 
 * Nix module system との関係
 
