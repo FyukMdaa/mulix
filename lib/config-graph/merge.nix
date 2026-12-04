@@ -300,6 +300,8 @@
     finalValue =
       if !forcePresent
       then base
+      else if contributions == [] && !hasBoundBase && !(entry ? default)
+      then forceValue
       else if isAttrs base && isAttrs forceValue
       then lib.recursiveUpdate base forceValue
       else forceValue;
@@ -420,3 +422,4 @@ in rec {
     resolveAll
     ;
 }
+
